@@ -48,3 +48,9 @@ were used heavily; this file says exactly where.
   MCCs are not comparable to course results (see the report's first paragraph).
 - No public run IDs or labels are hard-coded in the validator; labels are read
   only by the scoring and analysis scripts.
+
+## After the assignment (December 2026)
+
+Claude drafted the cross-reference to the later DABStep work: section 7 of `README.md`
+and the last subsection of §9 in the walkthrough notebook. No code, score or label in this
+repository was changed.
