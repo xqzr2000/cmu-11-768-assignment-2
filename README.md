@@ -258,7 +258,7 @@ on this one.
 
 | Idea | Here: judging an agent's charts | DABStep: improving an agent's answers |
 | --- | --- | --- |
-| Know the repeat-run spread before claiming a gain | Two passes of one validator gave macro-MCC 0.8657 and 0.8747, so a 0.0021 change was not reported as a gain | Two runs of one agent gave 339 and 349 of 450, with 42 answers changed. **Applied late:** only in the fourth round, after two rounds had been read from single scores |
+| Know the repeat-run spread before claiming a gain | Two passes of one validator gave macro-MCC 0.8657 and 0.8747, so a 0.0021 change was not reported as a gain | Two runs of one agent gave 339 and 349 of 450, with 42 answers changed. **Applied late:** only in the fourth round; the first three were read from single scores |
 | Decide with code whatever code can decide | The file check took `execution_failure` MCC from 0.59 to 1.00 with no model call | The rule-matching method moved from a written skill into tested helper functions; the agent stopped writing a new matcher per question (about 180 per run → 0) |
 | An automated check must itself be checked | A Harbor verifier accepted a planted unreadable chart (reward 1.0) | Our own answer check refused right 414-item lists, and the agent then changed them to wrong ones |
 | Plant a known mistake to test the checker | Mutant solutions: a wrong sum is rejected, unrotated labels are accepted | A reference calculation with one planted mistake reproduced the agent's wrong answers to the cent, before any fix was written |
