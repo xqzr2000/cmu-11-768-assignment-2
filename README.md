@@ -247,4 +247,29 @@ The original Modal deployment scripts and `workflow generate` remain as upstream
 
 The key lesson is that **valid execution, correct data, faithful chart design and perceptual readability require different checks**. Deterministic artifact checks eliminated avoidable execution mistakes, while schema-guided judging reduced family confusion. Task-specific Harbor verifiers were excellent at exact numerical errors but missed a genuinely unreadable chart; conversely, a stronger vision rule improved one small task family while creating false alarms elsewhere.
 
+## 7. Where this led: the same method on a public benchmark
+
+A month later (December 2026) the habits from this assignment were used on a different
+problem: improving a data-analyst agent on [DABStep](https://github.com/xqzr2000/Russells_BaseAgent/tree/main/showcase/02-dabstep), 450 data-analysis questions
+scored by a public leaderboard, in [Russell's BaseAgent](https://github.com/xqzr2000/Russells_BaseAgent). The roles are reversed.
+Here we built the judge and human labels scored it; there someone else's scorer judged our
+agent. The method is the same, and the [DABStep walkthrough notebook](https://github.com/xqzr2000/Russells_BaseAgent/blob/main/showcase/02-dabstep/DABStep_Walkthrough.ipynb) was modelled
+on this one.
+
+| Idea | Here: judging an agent's charts | DABStep: improving an agent's answers |
+| --- | --- | --- |
+| Know the repeat-run spread before claiming a gain | Two passes of one validator gave macro-MCC 0.8657 and 0.8747, so a 0.0021 change was not reported as a gain | Two runs of one agent gave 339 and 349 of 450, with 42 answers changed. **Applied late:** only in the fourth round, after two rounds had been read from single scores |
+| Decide with code whatever code can decide | The file check took `execution_failure` MCC from 0.59 to 1.00 with no model call | The rule-matching method moved from a written skill into tested helper functions; the agent stopped writing a new matcher per question (about 180 per run → 0) |
+| An automated check must itself be checked | A Harbor verifier accepted a planted unreadable chart (reward 1.0) | Our own answer check refused right 414-item lists, and the agent then changed them to wrong ones |
+| Plant a known mistake to test the checker | Mutant solutions: a wrong sum is rejected, unrotated labels are accepted | A reference calculation with one planted mistake reproduced the agent's wrong answers to the cent, before any fix was written |
+| Judge a fix on the larger set, not the cases it was built for | The overlay check fixed all 5 misses on our 15 runs and raised false positives on the 110 seeds from 2 to 12; it shipped switched off | Questions picked because they had failed look worse than they are (an older version got 21 of the 28 "targets" right), so versions were compared over all 450, pair of runs against pair of runs |
+| Labels are for scoring only | No seed IDs or label lookups in the validator | No other team's published answers, no tuning on the 10 questions with public answers |
+| Say what the evidence does not show | The 110 seeds were read to design the changes: no held-out set | The same 450 questions across five rounds: transfer to new data not shown |
+| Set the budget first and log every call | $10 cap; $4.84 for the judge, under $1 for the agents | A cost cap per run; about $10 for seven full runs |
+
+One proposal from this project's "what we would try next" was carried out there: repeated
+passes per configuration (the last two versions each ran twice). DABStep also added a habit
+this project did not have: a prediction written before each run and scored afterwards. One
+gap is still open in both projects: a held-out set.
+
 **This repository is an educational research reproduction, not an official CMU grading result.** For the original fixed models, Modal deployment, course agent semantics and private evaluation, follow the [course specification](ASSIGNMENT.md) rather than treating our adapted setup as interchangeable.
